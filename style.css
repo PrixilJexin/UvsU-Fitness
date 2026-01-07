@@ -1,3 +1,6 @@
+
+
+
 *,
 *::after,
 *::before {
@@ -25,6 +28,212 @@ body {
     -moz-osx-font-smoothing: grayscale;
     overflow-x: hidden; /* Prevent horizontal scroll on mobile */
 }
+
+/* --- PRELOADER (U vs U Glitch) --- */
+#preloader {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: #27292a; /* Exact background color from your code */
+    z-index: 9999;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: opacity 0.5s ease, visibility 0.5s ease;
+}
+
+.title, .title__inner {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate3d(-50%, -50%, 0);
+    /* Responsive font size: 4rem minimum, 13rem maximum (desktop) */
+    font-size: clamp(4rem, 15vw, 13rem); 
+    width: 100%;
+    text-align: center;
+}
+
+/* Pseudo elements for the text "U vs U" */
+.title::after, .title::before,
+.title__inner::after, .title__inner::before {
+    content: "U vs U";
+    display: block;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate3d(-50%, -50%, 0);
+    font-family: 'Open Sans', sans-serif;
+    z-index: -1;
+    width: 100%;
+}
+
+/* --- PRELOADER (U vs U Glitch) --- */
+#preloader {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: #0a0a0a; /* Deep Black background */
+    z-index: 9999;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: opacity 0.5s ease, visibility 0.5s ease;
+}
+
+.title, .title__inner {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate3d(-50%, -50%, 0);
+    font-size: clamp(4rem, 15vw, 13rem); 
+    width: 100%;
+    text-align: center;
+}
+
+.title::after, .title::before,
+.title__inner::after, .title__inner::before {
+    content: "U vs U";
+    display: block;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate3d(-50%, -50%, 0);
+    font-family: 'Open Sans', sans-serif;
+    z-index: -1;
+    width: 100%;
+}
+
+.title { color: transparent; }
+
+/* Layer 1: Base Red */
+.title::after {
+    color: #ff0000; /* Red */
+    -webkit-clip-path: polygon(0 0, 0% 0, 0% 100%, 0% 100%);
+    clip-path: polygon(0 0, 0% 0, 0% 100%, 0% 100%);
+    font-weight: 300;
+    animation: path-1 7s -1s ease infinite;
+}
+
+/* Layer 2: Dark Grey/Black Base */
+.title::before {
+    color: #1a1a1a; /* Dark Grey/Black */
+    -webkit-clip-path: polygon(10% 0, 0 9%, 0 91%, 8% 100%, 91% 70%, 80% 90%, 90% 82%, 81% 89%, 17% 89%, 11% 81%, 10% 18%, 18% 10%, 81% 9%, 91% 20%, 90% 83%, 70% 89%, 100% 11%, 86% 0);
+    clip-path: polygon(10% 0, 0 9%, 0 91%, 8% 80%, 91% 50%, 50% 90%, 90% 82%, 81% 89%, 17% 89%, 11% 81%, 10% 18%, 18% 10%, 81% 9%, 91% 20%, 90% 83%, 90% 89%, 100% 11%, 86% 0);
+    -webkit-text-stroke: 2px rgba(255,255,255,0);
+    text-stroke: 2px rgba(255,255,255,0);
+    -webkit-text-fill-color: transparent;
+    font-weight: 700;
+    animation: path-2 7s -1s cubic-bezier(0.680, -0.550, 0.265, 1.550) infinite;
+}
+
+.title__inner { color: transparent; }
+
+/* Layer 3: Black Base */
+.title__inner::after {
+    color: #000000; /* Black */
+    -webkit-clip-path: polygon(0 7%, 4% 0, 20% 0, 0 20%);
+    clip-path: polygon(0 7%, 4% 0, 20% 0, 0 20%);
+    font-weight: 600;
+    animation: path-3 7s -1s ease infinite;
+}
+
+/* Layer 4: White Base */
+.title__inner::before {
+    color: #ffffff; /* White */
+    -webkit-clip-path: polygon(0% 0%, 0% 100%, 7% 100%, 7% 5%, 95% 5%, 95% 93%, 10% 93%, 11% 100%, 100% 100%, 100% 0%);
+    clip-path: polygon(0% 0%, 0% 100%, 7% 100%, 7% 5%, 95% 5%, 95% 93%, 10% 93%, 11% 100%, 100% 100%, 100% 0%);
+    -webkit-text-stroke: 2px rgba(255,255,255,0);
+    text-stroke: 2px rgba(255,255,255,0);
+    -webkit-text-fill-color: transparent;
+    font-weight: 800;
+    font-style: italic;
+    animation: path-4 7s -1s cubic-bezier(0.680, -0.550, 0.265, 1.550) infinite;
+}
+
+/* ANIMATIONS - UPDATED COLORS */
+@keyframes path-1 {
+    20% {
+        color: #ffffff; /* White glitch */
+        -webkit-clip-path: polygon(40% 0, 60% 0, 60% 100%, 40% 100%);
+        clip-path: polygon(40% 0, 60% 0, 60% 100%, 40% 100%);
+        font-weight: 800;
+    }
+    40% {
+        color: #c90000; /* Gym Red glitch */
+        -webkit-clip-path: polygon(99% 0, 100% 0, 100% 100%, 100% 100%);
+        clip-path: polygon(99% 0, 100% 0, 100% 100%, 100% 100%);
+        font-weight: 300;
+    }
+    80% {
+        color: #000000; /* Slight Orange glitch */
+        -webkit-clip-path: polygon(20% 0, 20% 0, 20% 50%, 20% 50%);
+        clip-path: polygon(40% 0, 50% 0, 50% 100%, 40% 100%);
+        font-weight: 200;
+    }
+}
+
+@keyframes path-2 {
+    40%, 90% {
+        -webkit-clip-path: polygon(31% 11%, 13% 28%, 22% 70%, 30% 81%, 73% 81%, 76% 50%, 67% 55%, 63% 73%, 37% 72%, 31% 64%, 24% 33%, 32% 24%, 57% 20%, 64% 34%, 43% 45%, 48% 56%, 79% 39%, 65% 10%);
+        clip-path: polygon(31% 11%, 13% 28%, 22% 70%, 30% 81%, 73% 81%, 76% 50%, 67% 55%, 63% 73%, 37% 72%, 31% 64%, 24% 33%, 32% 24%, 57% 20%, 64% 34%, 43% 45%, 48% 56%, 79% 39%, 65% 10%);
+    }
+    20%, 70% {
+        -webkit-clip-path: polygon(45% 51%, 45% 53%, 44% 53%, 45% 52%, 45% 51%, 44% 51%, 45% 51%, 45% 52%, 43% 52%, 44% 53%, 45% 51%, 46% 53%, 45% 51%, 43% 54%, 44% 53%, 45% 54%, 43% 52%, 45% 51%);
+        clip-path: polygon(45% 51%, 45% 53%, 44% 53%, 45% 52%, 45% 51%, 44% 51%, 45% 51%, 45% 52%, 43% 52%, 44% 53%, 45% 51%, 46% 53%, 45% 51%, 43% 54%, 44% 53%, 45% 54%, 43% 52%, 45% 51%);
+        -webkit-text-stroke: 6px rgba(255, 0, 0, 0.8); /* Red Stroke */
+        text-stroke: 6px rgba(255, 0, 0, 0.8);
+    }
+    100% {
+        -webkit-clip-path: polygon(10% 0, 0 9%, 0 91%, 8% 100%, 91% 100%, 100% 90%, 90% 82%, 81% 89%, 17% 89%, 11% 81%, 10% 18%, 18% 10%, 81% 9%, 91% 20%, 90% 83%, 100% 89%, 100% 11%, 86% 0);
+        clip-path: polygon(10% 0, 0 9%, 0 91%, 8% 100%, 91% 100%, 100% 90%, 90% 82%, 81% 89%, 17% 89%, 11% 81%, 10% 18%, 18% 10%, 81% 9%, 91% 20%, 90% 83%, 100% 89%, 100% 11%, 86% 0);
+        -webkit-text-stroke: 2px rgba(85, 85, 85, 1); /* Grey Stroke */
+        text-stroke: 2px rgba(85, 85, 85, 1);
+    }
+}
+
+@keyframes path-3 {
+    20%, 70% {
+        color: #ffffff; /* White */
+        -webkit-clip-path: polygon(86% 100%, 100% 82%, 100% 93%, 97% 100%);
+        clip-path: polygon(86% 100%, 100% 82%, 100% 93%, 97% 100%);
+        font-weight: 300;
+    }
+    40% {
+        color: #555555; /* Grey */
+        -webkit-clip-path: polygon(0 93%, 93% 0, 100% 8%, 8% 100%);
+        clip-path: polygon(0 93%, 93% 0, 100% 8%, 8% 100%);
+        font-weight: 800;
+    }
+    100% {
+        color: #000000; /* Black */
+        -webkit-clip-path: polygon(0 7%, 4% 0, 20% 0, 0 20%);
+        clip-path: polygon(0 7%, 4% 0, 20% 0, 0 20%);
+    }
+}
+
+@keyframes path-4 {
+    80% {
+        -webkit-clip-path: polygon(0 0, 0 100%, 0 100%, 0 0, 100% 0, 100% 100%, 0 100%, 0 100%, 100% 100%, 100% 0);
+        clip-path: polygon(0 0, 0 100%, 0 100%, 0 0, 100% 0, 100% 100%, 0 100%, 0 100%, 100% 100%, 100% 0);
+    }
+    40% {
+        -webkit-clip-path: polygon(39% 20%, 4% 98%, 11% 93%, 60% 20%, 83% 14%, 45% 65%, 25% 78%, 17% 89%, 66% 69%, 94% 6%);
+        clip-path: polygon(39% 20%, 4% 98%, 11% 93%, 60% 20%, 83% 14%, 45% 65%, 25% 78%, 17% 89%, 66% 69%, 94% 6%);
+        -webkit-text-stroke: 1px rgba(255, 123, 0, 1); /* Orange Stroke */
+        text-stroke: 1px rgb(255, 255, 255);
+    }
+    0%, 100% {
+        -webkit-clip-path: polygon(0% 0%, 0% 100%, 7% 100%, 7% 5%, 95% 5%, 95% 93%, 10% 93%, 11% 100%, 100% 100%, 100% 0%);
+        clip-path: polygon(0% 0%, 0% 100%, 7% 100%, 7% 5%, 95% 5%, 95% 93%, 10% 93%, 11% 100%, 100% 100%, 100% 0%);
+    }
+}
+
 
 .noscroll {
     height: 100dvh;
@@ -57,7 +266,7 @@ a:hover {
     align-items: center;
     justify-content: center;
     background: #0a0a0a;
-    z-index: 1; /* Low z-index base */
+    z-index: 1; 
 }
 
 .intro::after {
@@ -95,15 +304,19 @@ a:hover {
     will-change: transform, filter;
 }
 
-/* Mobile Adjustment for Grid */
+/* --- MOBILE LAYOUT ADJUSTMENT --- */
 @media screen and (max-width: 768px) {
     .grid {
-        width: 300vw;
-        height: 150vh;
+        /* Make grid extremely wide so scrolling feels smooth */
+        width: 400vw; 
+        /* Tweak height to ensure all 5 rows fit vertically */
+        height: 120vh; 
+        gap: 0.5rem;
     }
     
     .row {
-        grid-template-columns: repeat(5, 1fr); 
+        /* Use 3 columns on mobile so images are big enough */
+        grid-template-columns: repeat(3, 1fr); 
         gap: 0.5rem;
     }
 }
@@ -141,7 +354,7 @@ a:hover {
     background-position: 50% 50%;
     will-change: transform, filter;
     filter: grayscale(0) contrast(1);
-    z-index: 1000; /* Stays below content (Content is 1100) */
+    z-index: 1000; 
 }
 
 /* --- ENTER BUTTON --- */
@@ -192,26 +405,33 @@ a:hover {
 }
 
 /* --- CONTENT SECTION --- */
+/* --- CONTENT SECTION --- */
 .content {
     padding: var(--page-padding);
     position: relative;
-    z-index: 1100; /* FIX: Higher than image (1000) so text sits on top */
+    z-index: 1100;
+    /* FIX 1: Make it significantly taller than the screen (100vh + 50vh buffer) 
+       to ensure no gap appears when it slides up. */
+    min-height: 100vh; 
+    overflow: hidden; /* Keeps edges clean */
 }
 
 .content::before {
     content: "";
     position: absolute;
     border-radius: 0;
-    height: calc(100% + (-1) * var(--trans-content));
+    /* FIX 2: Cover the entire height of the parent */
+    height: 100%; 
     width: 100%;
     top: 0;
     left: 0;
     z-index: 0;
     background: url(https://raw.githubusercontent.com/misalagp/imgs/main/noise.png),
         #e6e6e6;
-    background-size: 250px, 100%;
+    /* FIX 3: Explicitly repeat the texture so it doesn't run out */
+    background-repeat: repeat;
+    background-size: 250px; 
 }
-
 .content > * {
     position: relative;
 }
@@ -274,7 +494,7 @@ a:hover {
     position: absolute;
     top: 2rem;
     right: 2rem;
-    z-index: 2000; /* FIX: Highest z-index to stay above content and images */
+    z-index: 2000;
     perspective: 1000px;
 }
 
@@ -295,7 +515,6 @@ a:hover {
     -webkit-tap-highlight-color: transparent;
 }
 
-/* Hover logic */
 @media (hover: hover) {
     .nav-trigger:hover {
         transform: scale(1.1);
@@ -309,7 +528,6 @@ a:hover {
     border-color: #c90000;
 }
 
-/* Hamburger Lines */
 .hamburger {
     width: 24px;
     height: 18px;
@@ -328,7 +546,6 @@ a:hover {
     transition: all 0.3s ease;
 }
 
-/* Hamburger Animation */
 .nav-trigger.active .hamburger span:nth-child(1) {
     transform: translateY(8px) rotate(45deg);
 }
@@ -339,7 +556,6 @@ a:hover {
     transform: translateY(-8px) rotate(-45deg);
 }
 
-/* Cube Menu */
 .nav-cube {
     position: absolute;
     top: 75px;
@@ -391,7 +607,7 @@ a:hover {
     color: #fff;
 }
 
-/* Mobile Specific Overrides for Nav */
+/* Mobile Specific Overrides */
 @media screen and (max-width: 768px) {
     .nav-wrapper {
         top: 1.5rem;
@@ -421,7 +637,6 @@ a:hover {
     }
 }
 
-/* Desktop Specific Overrides */
 @media screen and (min-width: 53em) {
     body {
         --page-padding: 2rem 3rem;
